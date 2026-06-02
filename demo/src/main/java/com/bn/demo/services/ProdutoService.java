@@ -11,9 +11,11 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+// Marca a classe como componente de serviço gerenciado pelo Spring
 @Service
 public class ProdutoService implements UserDetailsService {
 
+    // Injeta automaticamente a dependência via injeção de dependência do Spring
     @Autowired
     private ProdutoRepository produtoRepository;
 
@@ -41,6 +43,7 @@ public class ProdutoService implements UserDetailsService {
         produtoRepository.deleteById(id);
     }
 
+    // Indica que o método sobrescreve a implementação definida na interface ou superclasse
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return produtoRepository.findByLogin(username);
